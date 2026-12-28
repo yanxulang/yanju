@@ -19,15 +19,15 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
         with:
           repository: YanXuLang/yanxu
-          path: .yanxu-current
+          path: .yanxu/current
           ref: v1.1.8
       - name: 构建当前稳定言序
-        run: cargo build --manifest-path .yanxu-current/Cargo.toml --locked --bin yanxu
+        run: cargo build --manifest-path .yanxu/current/Cargo.toml --locked --bin yanxu
       - name: 清单、权限与文档结构
         shell: sh
         run: |
           set -eu
-          yanxu="$GITHUB_WORKSPACE/.yanxu-current/target/debug/yanxu"
+          yanxu="$GITHUB_WORKSPACE/.yanxu/current/target/debug/yanxu"
           "$yanxu" 包 .
           test -f README.md
           test -f LICENSE
@@ -48,7 +48,7 @@ jobs:
         shell: sh
         run: |
           set -eu
-          yanxu="$GITHUB_WORKSPACE/.yanxu-current/target/debug/yanxu"
+          yanxu="$GITHUB_WORKSPACE/.yanxu/current/target/debug/yanxu"
           find src tests examples benchmarks -type f -name '*.yx' -print | while IFS= read -r file; do
             "$yanxu" 格 "$file" | cmp - "$file"
             "$yanxu" 查 "$file"
@@ -59,7 +59,7 @@ jobs:
         shell: sh
         run: |
           set -eu
-          yanxu="$GITHUB_WORKSPACE/.yanxu-current/target/debug/yanxu"
+          yanxu="$GITHUB_WORKSPACE/.yanxu/current/target/debug/yanxu"
           "$yanxu" 试 tests --json
           for file in tests/*.yx; do "$yanxu" 字节 "$file"; done
           "$yanxu" 字节 examples/生成数据.yx
@@ -123,6 +123,7 @@ jobs:
           for file in tests/*.yx examples/*.yx; do "$yanxu" 查 "$file"; done
           for file in benchmarks/*.yx; do "$yanxu" 查 "$file"; done
           "$yanxu" 试 tests
+          rm -f tests/.言据测试输出.yj
           "$yanxu" 包 锁 examples/包调用
           "$yanxu" 包 运行 examples/包调用
           "$yanxu" compile . -o "$RUNNER_TEMP/yanju.yxb"
@@ -161,6 +162,7 @@ jobs:
           }
           & $yanxu 试 tests
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item -ErrorAction SilentlyContinue "tests/.言据测试输出.yj"
           & $yanxu 包 锁 "examples/包调用"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $yanxu 包 运行 "examples/包调用"
