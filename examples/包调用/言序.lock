@@ -1,7 +1,7 @@
 lock_version = 2
 manifest_checksum = "fe82323cfeab7c73d027d901a7698a8d386faf70fe2f7dbbd43cd3b7a37d4b9b"
 target = "x86_64-unknown-linux-gnu"
-generator = "1.1.12"
+generator = "1.1.8"
 
 [root_dependencies]
 "言据" = "言据@1.2.0#e526f172db95-15b552e1cacb3a75"
