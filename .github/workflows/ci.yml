@@ -123,6 +123,7 @@ jobs:
           for file in tests/*.yx examples/*.yx; do "$yanxu" 查 "$file"; done
           for file in benchmarks/*.yx; do "$yanxu" 查 "$file"; done
           "$yanxu" 试 tests
+          rm -f tests/.言据测试输出.yj
           "$yanxu" 包 锁 examples/包调用
           "$yanxu" 包 运行 examples/包调用
           "$yanxu" compile . -o "$RUNNER_TEMP/yanju.yxb"
@@ -161,6 +162,7 @@ jobs:
           }
           & $yanxu 试 tests
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item -ErrorAction SilentlyContinue "tests/.言据测试输出.yj"
           & $yanxu 包 锁 "examples/包调用"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $yanxu 包 运行 "examples/包调用"
